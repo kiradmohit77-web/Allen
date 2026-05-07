@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Allen Career Institute – Jaipur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --blue-deep: #0b2d6e;
+      --blue-mid: #1a4ab5;
+      --blue-light: #3b82f6;
+      --gold: #f5a623;
+      --gold-dark: #d4861a;
+      --white: #ffffff;
+      --gray-bg: #f0f4ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--gray-bg);
+      color: #1e1e2e;
+    }
+
+    h1, h2, h3, h4 { font-family: 'Nunito', sans-serif; }
+
+    /* ---------- PAGE SWITCH ---------- */
+    .page-content { display: none; }
+    .page-content.active { display: block; }
+
+    /* ---------- TOP BAR ---------- */
+    .top-bar {
+      background: var(--blue-deep);
+      color: #c8d8ff;
+      font-size: 12px;
+      padding: 5px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ---------- NAVBAR ---------- */
+    nav {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      box-shadow: 0 4px 20px rgba(11,45,110,0.4);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+    .logo-wrap { display: flex; align-items: center; gap: 12px; }
+    .logo-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      font-size: 22px; font-weight: 900;
+      color: var(--blue-deep);
+      box-shadow: 0 2px 10px rgba(245,166,35,0.4);
+    }
+    .logo-text { color: white; }
+    .logo-text strong { display: block; font-size: 20px; font-weight: 900; letter-spacing: 1px; }
+    .logo-text span { font-size: 11px; color: #a0c4ff; font-weight: 500; }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-links a {
+      color: #cce0ff;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: rgba(255,255,255,0.15);
+      color: white;
+    }
+    .nav-cta {
+      background: var(--gold);
+      color: var(--blue-deep) !important;
+      font-weight: 800 !important;
+      padding: 10px 20px !important;
+      border-radius: 8px !important;
+      box-shadow: 0 4px 14px rgba(245,166,35,0.5);
+    }
+    .nav-cta:hover { background: var(--gold-dark) !important; color: white !important; }
+
+    /* HAMBURGER */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2.5px; background: white; border-radius: 2px; transition: all 0.3s; }
+
+    /* MOBILE MENU */
+    .mobile-menu {
+      display: none;
+      background: var(--blue-deep);
+      padding: 16px 20px;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: #cce0ff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .mobile-menu a:hover { background: rgba(255,255,255,0.1); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .top-bar { display: none; }
+    }
+
+    /* ---------- HERO SLIDER ---------- */
+    .slider-wrap {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 480px;
+      background: var(--blue-deep);
+    }
+    @media(max-width:768px){ .slider-wrap{ height: 260px; } }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      display: flex;
+      align-items: center;
+    }
+    .slide.active { opacity: 1; }
+    .slide-bg {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+    .slide-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(11,45,110,0.88) 40%, rgba(11,45,110,0.2) 100%);
+    }
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 40px;
+      color: white;
+    }
+    .slide-content .badge {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--blue-deep);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .slide-content h1 { font-size: 42px; font-weight: 900; line-height: 1.15; margin-bottom: 12px; }
+    .slide-content p { font-size: 16px; color: #cce0ff; margin-bottom: 24px; max-width: 500px; }
+    @media(max-width:768px){
+      .slide-content h1 { font-size: 22px; }
+      .slide-content p { font-size: 13px; }
+      .slide-content { padding: 0 20px; }
+    }
+
+    .slide-btn {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--blue-deep);
+      font-weight: 800;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+      box-shadow: 0 4px 20px rgba(245,166,35,0.4);
+    }
+    .slide-btn:hover { background: var(--gold-dark); color: white; transform: translateY(-2px); }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 16px; left: 50%;
+      transform: translateX(-50%);
+      display: flex; gap: 8px; z-index: 10;
+    }
+    .dot {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer; transition: all 0.3s;
+    }
+    .dot.active { background: var(--gold); width: 28px; border-radius: 5px; }
+
+    .slider-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      z-index: 10; background: rgba(255,255,255,0.15);
+      border: none; color: white; width: 44px; height: 44px;
+      border-radius: 50%; font-size: 18px; cursor: pointer;
+      transition: background 0.2s; backdrop-filter: blur(4px);
+    }
+    .slider-arrow:hover { background: var(--gold); color: var(--blue-deep); }
+    .slider-arrow.left { left: 20px; }
+    .slider-arrow.right { right: 20px; }
+
+    /* ---------- STATS STRIP ---------- */
+    .stats-strip {
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+      padding: 28px 20px;
+    }
+    .stats-inner {
+      max-width: 1100px; margin: auto;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 20px; text-align: center;
+    }
+    @media(max-width:640px){ .stats-inner{ grid-template-columns: repeat(2,1fr); } }
+    .stat-item .num {
+      font-family: 'Nunito', sans-serif;
+      font-size: 36px; font-weight: 900; color: var(--gold);
+    }
+    .stat-item .label { color: #cce0ff; font-size: 13px; font-weight: 500; margin-top: 2px; }
+
+    /* ---------- SECTION COMMON ---------- */
+    .section-wrap { max-width: 1100px; margin: auto; padding: 60px 20px; }
+    .section-title {
+      text-align: center; margin-bottom: 10px;
+      font-size: 32px; font-weight: 900; color: var(--blue-deep);
+    }
+    .section-sub {
+      text-align: center; color: #6b7280;
+      font-size: 15px; margin-bottom: 40px;
+    }
+    .title-line {
+      width: 60px; height: 4px;
+      background: var(--gold);
+      border-radius: 4px;
+      margin: 10px auto 14px;
+    }
+
+    /* ---------- COURSE CARDS ---------- */
+    .course-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    @media(max-width:768px){ .course-grid{ grid-template-columns: 1fr; } }
+
+    .course-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+      border: 1px solid #e8eeff;
+    }
+    .course-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(11,45,110,0.15); }
+    .course-card-header {
+      padding: 22px 22px 16px;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+      color: white;
+    }
+    .course-card-header .tag {
+      font-size: 10px; font-weight: 800;
+      background: var(--gold); color: var(--blue-deep);
+      padding: 3px 10px; border-radius: 20px;
+      display: inline-block; margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    .course-card-header h3 { font-size: 20px; font-weight: 900; }
+    .course-card-header p { font-size: 12px; color: #a0c4ff; margin-top: 4px; }
+    .course-card-body { padding: 20px 22px; }
+    .course-features li {
+      font-size: 13px; color: #374151;
+      padding: 6px 0;
+      border-bottom: 1px dashed #e5e7eb;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .course-features li::before { content: "✓"; color: var(--blue-mid); font-weight: 800; }
+    .course-btn {
+      display: block; text-align: center;
+      background: var(--blue-mid); color: white;
+      padding: 11px; border-radius: 8px;
+      font-weight: 700; font-size: 13px;
+      margin-top: 18px; cursor: pointer;
+      transition: background 0.2s;
+    }
+    .course-btn:hover { background: var(--blue-deep); }
+
+    /* ---------- FACULTY CARDS ---------- */
+    .faculty-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; }
+    @media(max-width:900px){ .faculty-grid{ grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:500px){ .faculty-grid{ grid-template-columns: 1fr; } }
+
+    .faculty-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+      text-align: center;
+    }
+    .faculty-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(11,45,110,0.15); }
+    .faculty-avatar {
+      width: 80px; height: 80px; border-radius: 50%;
+      margin: 24px auto 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 30px; font-weight: 900;
+      color: white;
+    }
+    .faculty-card h4 { font-size: 16px; font-weight: 800; color: var(--blue-deep); margin: 12px 0 4px; padding: 0 14px; }
+    .faculty-card .subject-badge {
+      display: inline-block;
+      background: #eff6ff; color: var(--blue-mid);
+      font-size: 11px; font-weight: 700;
+      padding: 3px 12px; border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .faculty-qual-list { padding: 0 16px 20px; }
+    .faculty-qual-list li {
+      font-size: 12px; color: #6b7280;
+      padding: 4px 0;
+      border-top: 1px solid #f3f4f6;
+      display: flex; align-items: flex-start; gap: 6px;
+      text-align: left;
+    }
+    .faculty-qual-list li::before { content: "🎓"; font-size: 11px; margin-top: 1px; flex-shrink: 0; }
+    .exp-badge {
+      background: var(--blue-deep); color: var(--gold);
+      font-size: 11px; font-weight: 800;
+      padding: 4px 10px; border-radius: 0 0 16px 16px;
+      display: inline-block; margin-bottom: 16px;
+    }
+
+    /* ---------- TOPPER CARDS ---------- */
+    .topper-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; }
+    @media(max-width:900px){ .topper-grid{ grid-template-columns: repeat(2,1fr); } }
+    @media(max-width:500px){ .topper-grid{ grid-template-columns: 1fr; } }
+
+    .topper-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      transition: transform 0.25s, box-shadow 0.25s;
+      position: relative;
+    }
+    .topper-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(11,45,110,0.15); }
+    .topper-ribbon {
+      position: absolute; top: 14px; right: -6px;
+      background: var(--gold); color: var(--blue-deep);
+      font-size: 10px; font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 4px 0 0 4px;
+      box-shadow: 2px 2px 6px rgba(0,0,0,0.15);
+    }
+    .topper-ribbon::after {
+      content: '';
+      position: absolute; bottom: -6px; right: 0;
+      border-left: 6px solid var(--gold-dark);
+      border-bottom: 6px solid transparent;
+    }
+    .topper-header {
+      padding: 24px 20px 18px;
+      text-align: center;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+    }
+    .topper-avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      margin: 0 auto 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; font-weight: 900;
+      color: var(--blue-deep); background: var(--gold);
+      border: 3px solid white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .topper-header h4 { color: white; font-size: 16px; font-weight: 800; }
+    .topper-header .exam-tag {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      color: #cce0ff;
+      font-size: 11px; font-weight: 600;
+      padding: 3px 10px; border-radius: 20px;
+      margin-top: 4px;
+    }
+    .topper-body { padding: 16px 20px; }
+    .topper-stat {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 7px 0;
+      border-bottom: 1px dashed #e5e7eb;
+      font-size: 13px;
+    }
+    .topper-stat .key { color: #6b7280; }
+    .topper-stat .val { font-weight: 800; color: var(--blue-deep); }
+    .topper-stat .val.gold { color: var(--gold-dark); }
+    .topper-quote {
+      font-size: 12px; color: #6b7280;
+      font-style: italic;
+      margin-top: 12px;
+      padding: 10px;
+      background: #f8faff;
+      border-radius: 8px;
+      border-left: 3px solid var(--blue-light);
+    }
+
+    /* ---------- REGISTRATION FORM ---------- */
+    .reg-section {
+      background: linear-gradient(135deg, var(--blue-deep) 0%, #1a3a8f 60%, #0f2460 100%);
+      padding: 70px 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .reg-section::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .reg-wrap {
+      max-width: 960px; margin: auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 50px;
+      position: relative;
+    }
+    @media(max-width:768px){ .reg-wrap{ grid-template-columns: 1fr; gap: 30px; } }
+
+    .reg-left { color: white; }
+    .reg-left h2 { font-size: 36px; font-weight: 900; line-height: 1.2; margin-bottom: 16px; }
+    .reg-left h2 span { color: var(--gold); }
+    .reg-left p { color: #a0c4ff; font-size: 14px; line-height: 1.7; margin-bottom: 28px; }
+    .reg-feature { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .reg-feature .icon {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: rgba(245,166,35,0.15);
+      border: 1px solid rgba(245,166,35,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; flex-shrink: 0;
+    }
+    .reg-feature .text strong { display: block; color: white; font-size: 14px; font-weight: 700; }
+    .reg-feature .text span { color: #a0c4ff; font-size: 12px; }
+
+    .reg-form-card {
+      background: white;
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .reg-form-card h3 { font-size: 22px; font-weight: 900; color: var(--blue-deep); margin-bottom: 4px; }
+    .reg-form-card .sub { font-size: 13px; color: #6b7280; margin-bottom: 24px; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #374151; margin-bottom: 6px; letter-spacing: 0.3px; }
+    .form-group label .req { color: #ef4444; }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e5e7eb;
+      border-radius: 9px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 13.5px;
+      color: #1f2937;
+      background: #f9faff;
+      transition: all 0.2s;
+      outline: none;
+    }
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--blue-light);
+      background: white;
+      box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+    }
+    .form-input::placeholder { color: #9ca3af; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media(max-width:480px){ .form-row{ grid-template-columns: 1fr; } }
+
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+      margin-top: 8px;
+      box-shadow: 0 6px 20px rgba(11,45,110,0.3);
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(11,45,110,0.4); }
+
+    /* ---------- CENTERS ---------- */
+    .centers-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+    @media(max-width:768px){ .centers-grid{ grid-template-columns: 1fr; } }
+
+    .center-card {
+      background: white; border-radius: 16px;
+      padding: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+      border-left: 5px solid var(--blue-mid);
+      transition: transform 0.2s;
+    }
+    .center-card:hover { transform: translateY(-4px); }
+    .center-card h4 { font-size: 17px; font-weight: 800; color: var(--blue-deep); margin-bottom: 8px; }
+    .center-card p { font-size: 13px; color: #6b7280; line-height: 1.6; }
+    .center-card .phone { font-size: 13px; color: var(--blue-mid); font-weight: 700; margin-top: 10px; }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: var(--blue-deep);
+      color: #a0c4ff;
+      padding: 50px 20px 24px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 32px; margin-bottom: 36px;
+    }
+    @media(max-width:768px){ .footer-inner{ grid-template-columns: 1fr 1fr; } }
+    @media(max-width:480px){ .footer-inner{ grid-template-columns: 1fr; } }
+    .footer-inner h5 { color: white; font-size: 15px; font-weight: 800; margin-bottom: 14px; }
+    .footer-inner p, .footer-inner li { font-size: 13px; line-height: 1.8; }
+    .footer-inner li { cursor: pointer; transition: color 0.2s; }
+    .footer-inner li:hover { color: var(--gold); }
+    .footer-bottom {
+      max-width: 1100px; margin: auto;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+      font-size: 12px; color: #6b84b0;
+    }
+
+    /* ---------- ALERT MODAL ---------- */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 9999;
+      align-items: center; justify-content: center;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-box {
+      background: white;
+      border-radius: 20px;
+      padding: 40px 36px;
+      max-width: 440px; width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      animation: popIn 0.35s cubic-bezier(.175,.885,.32,1.275);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    .modal-icon { font-size: 56px; margin-bottom: 16px; }
+    .modal-box h3 { font-size: 24px; font-weight: 900; color: var(--blue-deep); margin-bottom: 10px; }
+    .modal-box p { color: #6b7280; font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+    .modal-close {
+      background: linear-gradient(135deg, var(--blue-mid), var(--blue-deep));
+      color: white; border: none;
+      padding: 12px 36px; border-radius: 10px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 15px; font-weight: 800;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .modal-close:hover { transform: translateY(-2px); }
+
+    /* ---------- CONTACT PAGE ---------- */
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 36px; }
+    @media(max-width:768px){ .contact-grid{ grid-template-columns: 1fr; } }
+    .contact-info-card {
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+      border-radius: 16px; padding: 32px; color: white;
+    }
+    .contact-info-card h3 { font-size: 22px; font-weight: 900; margin-bottom: 24px; }
+    .contact-row { display: flex; gap: 14px; margin-bottom: 20px; align-items: flex-start; }
+    .contact-row .ci { font-size: 20px; margin-top: 2px; }
+    .contact-row strong { display: block; font-size: 13px; color: var(--gold); margin-bottom: 2px; }
+    .contact-row span { font-size: 13px; color: #cce0ff; line-height: 1.6; }
+    .simple-form { background: white; border-radius: 16px; padding: 32px; box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+    .simple-form h3 { font-size: 22px; font-weight: 900; color: var(--blue-deep); margin-bottom: 6px; }
+    .simple-form .sub { font-size: 13px; color: #6b7280; margin-bottom: 22px; }
+
+    /* ---------- ABOUT ---------- */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    @media(max-width:768px){ .about-grid{ grid-template-columns: 1fr; } }
+    .about-img {
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+      height: 320px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 80px; color: rgba(255,255,255,0.2);
+    }
+
+    /* ---------- RESULTS ---------- */
+    .result-year-tab { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
+    .year-btn {
+      padding: 8px 20px; border-radius: 8px;
+      font-weight: 700; font-size: 13px;
+      cursor: pointer; border: 2px solid #e5e7eb;
+      background: white; color: #6b7280;
+      transition: all 0.2s;
+    }
+    .year-btn.active, .year-btn:hover { background: var(--blue-mid); color: white; border-color: var(--blue-mid); }
+
+    /* ---------- FAQ ---------- */
+    .faq-item {
+      background: white; border-radius: 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+    .faq-q {
+      padding: 18px 22px;
+      font-weight: 700; font-size: 14px;
+      color: var(--blue-deep);
+      cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+      transition: background 0.2s;
+    }
+    .faq-q:hover { background: #f0f4ff; }
+    .faq-a {
+      padding: 0 22px;
+      font-size: 13.5px; color: #6b7280;
+      line-height: 1.7;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.2s;
+    }
+    .faq-a.open { max-height: 200px; padding: 0 22px 18px; }
+    .faq-icon { transition: transform 0.3s; font-size: 18px; color: var(--blue-mid); }
+    .faq-icon.rotated { transform: rotate(180deg); }
+
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-content.active { animation: fadeUp 0.4s ease; }
+  </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <span>📞 Admissions: 0141-2700000 | ✉ jaipur@allen.ac.in</span>
+  <span>🕐 Office Hours: Mon–Sat, 9 AM – 6 PM</span>
+</div>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <div class="logo-wrap">
+      <div class="logo-icon">A</div>
+      <div class="logo-text">
+        <strong>ALLEN</strong>
+        <span>Career Institute · Jaipur</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <a onclick="showPage('about')" id="nav-about">About Us</a>
+      <a onclick="showPage('courses')" id="nav-courses">Courses</a>
+      <a onclick="showPage('faculty')" id="nav-faculty">Faculty</a>
+      <a onclick="showPage('results')" id="nav-results">Results</a>
+      <a onclick="showPage('centers')" id="nav-centers">Centers</a>
+      <a onclick="showPage('faq')" id="nav-faq">FAQs</a>
+      <a onclick="showPage('contact')" id="nav-contact">Contact</a>
+      <a onclick="showPage('register')" class="nav-cta">🎓 Register Now</a>
+    </div>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a onclick="showPage('home');toggleMenu()">🏠 Home</a>
+    <a onclick="showPage('about');toggleMenu()">ℹ About Us</a>
+    <a onclick="showPage('courses');toggleMenu()">📚 Courses</a>
+    <a onclick="showPage('faculty');toggleMenu()">👨‍🏫 Faculty</a>
+    <a onclick="showPage('results');toggleMenu()">🏆 Results</a>
+    <a onclick="showPage('centers');toggleMenu()">📍 Centers</a>
+    <a onclick="showPage('faq');toggleMenu()">❓ FAQs</a>
+    <a onclick="showPage('contact');toggleMenu()">📞 Contact</a>
+    <a onclick="showPage('register');toggleMenu()" style="color:var(--gold);font-size:15px;">🎓 Register Now</a>
+  </div>
+</nav>
+
+<!-- ====== HOME PAGE ====== -->
+<div id="home" class="page-content active">
+
+  <!-- HERO SLIDER -->
+  <div class="slider-wrap">
+    <div class="slide active" id="slide0">
+      <div class="slide-bg" style="background: linear-gradient(135deg, #0b2d6e 0%, #1a4ab5 100%);"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content" style="width:100%">
+        <span class="badge">🏆 India's #1 Coaching Institute</span>
+        <h1>Dream Big.<br/>Crack IIT-JEE.</h1>
+        <p>Comprehensive coaching for JEE Main & Advanced with India's best faculty and proven results since 1988.</p>
+        <button class="slide-btn" onclick="showPage('register')">Apply for Admission →</button>
+      </div>
+    </div>
+    <div class="slide" id="slide1">
+      <div class="slide-bg" style="background: linear-gradient(135deg, #0f4c2a 0%, #1a7a44 100%);"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content" style="width:100%">
+        <span class="badge" style="background:#4ade80;color:#0f4c2a;">🩺 NEET Excellence</span>
+        <h1>Your Medical<br/>Dream Starts Here.</h1>
+        <p>Expert NEET coaching with specialized biology, physics & chemistry faculty for guaranteed success.</p>
+        <button class="slide-btn" style="background:#4ade80;color:#0f4c2a;" onclick="showPage('register')">Explore NEET Courses →</button>
+      </div>
+    </div>
+    <div class="slide" id="slide2">
+      <div class="slide-bg" style="background: linear-gradient(135deg, #4a0b6e 0%, #8b1ab5 100%);"></div>
+      <div class="slide-overlay"></div>
+      <div class="slide-content" style="width:100%">
+        <span class="badge" style="background:#d8b4fe;color:#4a0b6e;">🎖 Scholarship Available</span>
+        <h1>ASAT Scholarship<br/>Test 2025–26</h1>
+        <p>Score up to 90% scholarship on tuition fees. Register now for Allen Scholarship Aptitude Test.</p>
+        <button class="slide-btn" style="background:#d8b4fe;color:#4a0b6e;" onclick="showPage('register')">Register for ASAT →</button>
+      </div>
+    </div>
+    <button class="slider-arrow left" onclick="changeSlide(-1)">&#8249;</button>
+    <button class="slider-arrow right" onclick="changeSlide(1)">&#8250;</button>
+    <div class="slider-dots" id="sliderDots">
+      <div class="dot active" onclick="goToSlide(0)"></div>
+      <div class="dot" onclick="goToSlide(1)"></div>
+      <div class="dot" onclick="goToSlide(2)"></div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-item"><div class="num">35+</div><div class="label">Years of Excellence</div></div>
+      <div class="stat-item"><div class="num">1.5L+</div><div class="label">Students Selected</div></div>
+      <div class="stat-item"><div class="num">150+</div><div class="label">Expert Faculty</div></div>
+      <div class="stat-item"><div class="num">12+</div><div class="label">Jaipur Centers</div></div>
+    </div>
+  </div>
+
+  <!-- COURSES PREVIEW -->
+  <div class="section-wrap">
+    <h2 class="section-title">Our Flagship Courses</h2>
+    <div class="title-line"></div>
+    <p class="section-sub">Structured programs designed by India's top educators for maximum results</p>
+    <div class="course-grid">
+      <div class="course-card" onclick="showPage('courses')">
+        <div class="course-card-header">
+          <span class="tag">JEE MAIN & ADVANCED</span>
+          <h3>IIT-JEE Program</h3>
+          <p>Class 11th, 12th & Dropper</p>
+        </div>
+        <div class="course-card-body">
+          <ul class="course-features">
+            <li>Nurture, Enthusiast & Leader batches</li>
+            <li>1800+ hours of classroom teaching</li>
+            <li>Weekly tests & analysis sessions</li>
+            <li>Doubt clearing 6 days/week</li>
+            <li>Complete study material included</li>
+          </ul>
+          <div class="course-btn">Explore IIT-JEE →</div>
+        </div>
+      </div>
+      <div class="course-card" onclick="showPage('courses')">
+        <div class="course-card-header" style="background:linear-gradient(135deg,#0f4c2a,#1a7a44)">
+          <span class="tag" style="background:#4ade80;color:#0f4c2a;">NEET UG</span>
+          <h3>Medical Program</h3>
+          <p>Class 11th, 12th & Repeater</p>
+        </div>
+        <div class="course-card-body">
+          <ul class="course-features">
+            <li>Nurture, Enthusiast & Leader batches</li>
+            <li>Specialized Biology faculty</li>
+            <li>NCERT-based comprehensive coverage</li>
+            <li>Medical entrance mock tests</li>
+            <li>Online + offline hybrid learning</li>
+          </ul>
+          <div class="course-btn" style="background:#16a34a;">Explore NEET →</div>
+        </div>
+      </div>
+      <div class="course-card" onclick="showPage('courses')">
+        <div class="course-card-header" style="background:linear-gradient(135deg,#4a0b6e,#8b1ab5)">
+          <span class="tag" style="background:#d8b4fe;color:#4a0b6e;">CLASS 6–10</span>
+          <h3>Pre-Nurture Foundation</h3>
+          <p>Early excellence building</p>
+        </div>
+        <div class="course-card-body">
+          <ul class="course-features">
+            <li>Olympiad & NTSE preparation</li>
+            <li>Concept-based learning approach</li>
+            <li>Science & Math strengthening</li>
+            <li>Regular parent-teacher meetings</li>
+            <li>Scholarship opportunities</li>
+          </ul>
+          <div class="course-btn" style="background:#7c3aed;">Explore Foundation →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOPPER PREVIEW -->
+  <div style="background:white;padding:60px 20px;">
+    <div style="max-width:1100px;margin:auto;">
+      <h2 class="section-title">Our Star Toppers</h2>
+      <div class="title-line"></div>
+      <p class="section-sub">Students who made us and their families proud</p>
+      <div class="topper-grid">
+        <div class="topper-card">
+          <div class="topper-ribbon">AIR 1 🥇</div>
+          <div class="topper-header">
+            <div class="topper-avatar">A</div>
+            <h4>Ankit Sharma</h4>
+            <span class="exam-tag">JEE Advanced 2024</span>
+          </div>
+          <div class="topper-body">
+            <div class="topper-stat"><span class="key">AIR Rank</span><span class="val gold">AIR – 1</span></div>
+            <div class="topper-stat"><span class="key">Score</span><span class="val">360 / 360</span></div>
+            <div class="topper-stat"><span class="key">College</span><span class="val">IIT Bombay</span></div>
+            <div class="topper-stat"><span class="key">Branch</span><span class="val">CS Engineering</span></div>
+            <div class="topper-quote">"Allen ke faculty ne meri preparation ko ek naya level diya."</div>
+          </div>
+        </div>
+        <div class="topper-card">
+          <div class="topper-ribbon" style="background:#4ade80;color:#0f4c2a;">AIR 1 🥇</div>
+          <div class="topper-header" style="background:linear-gradient(135deg,#0f4c2a,#1a7a44)">
+            <div class="topper-avatar" style="background:#4ade80;color:#0f4c2a;">P</div>
+            <h4>Priya Gupta</h4>
+            <span class="exam-tag">NEET UG 2024</span>
+          </div>
+          <div class="topper-body">
+            <div class="topper-stat"><span class="key">AIR Rank</span><span class="val gold">AIR – 1</span></div>
+            <div class="topper-stat"><span class="key">Score</span><span class="val">720 / 720</span></div>
+            <div class="topper-stat"><span class="key">College</span><span class="val">AIIMS Delhi</span></div>
+            <div class="topper-stat"><span class="key">Course</span><span class="val">MBBS</span></div>
+            <div class="topper-quote">"Daily practice tests ne mera confidence aur speed dono badhaya."</div>
+          </div>
+        </div>
+        <div class="topper-card">
+          <div class="topper-ribbon">AIR 3 🥉</div>
+          <div class="topper-header">
+            <div class="topper-avatar">R</div>
+            <h4>Rahul Verma</h4>
+            <span class="exam-tag">JEE Advanced 2024</span>
+          </div>
+          <div class="topper-body">
+            <div class="topper-stat"><span class="key">AIR Rank</span><span class="val gold">AIR – 3</span></div>
+            <div class="topper-stat"><span class="key">Score</span><span class="val">348 / 360</span></div>
+            <div class="topper-stat"><span class="key">College</span><span class="val">IIT Delhi</span></div>
+            <div class="topper-stat"><span class="key">Branch</span><span class="val">Electrical Engg.</span></div>
+            <div class="topper-quote">"Problem solving approach sikhna game-changer raha mere liye."</div>
+          </div>
+        </div>
+        <div class="topper-card">
+          <div class="topper-ribbon" style="background:#fbbf24;color:#0f4c2a;">AIR 5 ⭐</div>
+          <div class="topper-header" style="background:linear-gradient(135deg,#0f4c2a,#1a7a44)">
+            <div class="topper-avatar" style="background:#fbbf24;color:#0f4c2a;">S</div>
+            <h4>Sneha Joshi</h4>
+            <span class="exam-tag">NEET UG 2024</span>
+          </div>
+          <div class="topper-body">
+            <div class="topper-stat"><span class="key">AIR Rank</span><span class="val gold">AIR – 5</span></div>
+            <div class="topper-stat"><span class="key">Score</span><span class="val">715 / 720</span></div>
+            <div class="topper-stat"><span class="key">College</span><span class="val">AIIMS Jodhpur</span></div>
+            <div class="topper-stat"><span class="key">Course</span><span class="val">MBBS</span></div>
+            <div class="topper-quote">"Biology ke notes aur tricks ne mujhe perfect score dilaya."</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:32px;">
+        <button onclick="showPage('results')" style="background:var(--blue-mid);color:white;padding:12px 32px;border-radius:10px;border:none;font-family:'Nunito',sans-serif;font-size:15px;font-weight:800;cursor:pointer;">View All Results →</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ====== ABOUT PAGE ====== -->
+<div id="about" class="page-content">
+  <div class="section-wrap">
+    <h2 class="section-title">About Allen Career Institute</h2>
+    <div class="title-line"></div>
+    <div class="about-grid" style="margin-top:40px;">
+      <div class="about-img">🏛️</div>
+      <div>
+        <h3 style="font-size:26px;font-weight:900;color:var(--blue-deep);margin-bottom:16px;">35+ Saal Ki Safalta Ki Kahani</h3>
+        <p style="color:#4b5563;line-height:1.8;margin-bottom:16px;font-size:14px;">Allen Career Institute ki sthapna 1988 mein Kota mein hui thi. Aaj ye India ka sabse bada coaching network hai jisme 2.5 lakh se zyada students har saal padhte hain.</p>
+        <p style="color:#4b5563;line-height:1.8;margin-bottom:16px;font-size:14px;">Jaipur center mein humne 1500+ IITians aur 2000+ medical toppers diye hain jo India ke top colleges mein study kar rahe hain.</p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px;">
+          <div style="background:#eff6ff;border-radius:12px;padding:16px;text-align:center;border:1px solid #bfdbfe;">
+            <div style="font-size:28px;font-weight:900;color:var(--blue-deep);">1988</div>
+            <div style="font-size:12px;color:#6b7280;">Founded</div>
+          </div>
+          <div style="background:#fefce8;border-radius:12px;padding:16px;text-align:center;border:1px solid #fde68a;">
+            <div style="font-size:28px;font-weight:900;color:var(--gold-dark);">500+</div>
+            <div style="font-size:12px;color:#6b7280;">Jaipur Faculty</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== COURSES PAGE ====== -->
+<div id="courses" class="page-content">
+  <div class="section-wrap">
+    <h2 class="section-title">All Courses at Allen Jaipur</h2>
+    <div class="title-line"></div>
+    <p class="section-sub">Choose your path to success</p>
+    <div class="course-grid">
+      <div class="course-card">
+        <div class="course-card-header">
+          <span class="tag">JEE MAIN & ADVANCED</span>
+          <h3>Nurture Batch</h3>
+          <p>Class 10th to 11th Moving</p>
+        </div>
+        <div class="course-card-body">
+          <ul class="course-features">
+            <li>2-year integrated program</li>
+            <li>Foundation + JEE syllabus covered</li>
+            <li>500+ hours of Physics, Chemistry, Maths</li>
+            <li>Board exam preparation included</li>
+            <li>Regular parent-teacher interaction</li>
+          </ul>
+          <div class="course-btn" onclick="showPage('register')">Enroll Now</div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-card-header">
+          <span class="tag">JEE MAIN & ADVANCED</span>
+          <h3>Enthusiast Batch</h3>
+          <p>Class 11th to 12th Moving</p>
+        </div>
+        <div class="course-card-body">
+          <ul class="course-features">
+            <li>1-year intensive program</li>
+            <li>Complete JEE syllabus coverage</li>
+            <li>Specially crafted study material</li>
+            <li>Mock tests every 2 weeks</li>
+            <li>AIR topper mentorship sessions</li>
+          </ul>
+          <div class="course-btn" onclick="showPage('register')">Enroll Now</div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-card-header">
+          <span class="tag">JEE MAIN & ADVANCED</span>
+          <h3>Leader (Dropper)</h3>
+          <p>12th Passed / Repeater</p>
+        </div>
+        <div class="course-card-body">
+          <ul class="course-features">
+            <li>Focused 1-year revision program</li>
+            <li>Topic-wise weak area analysis</li>
+            <li>Daily 6 hour classes + doubt</li>
+            <li>300+ tests in the year</li>
+            <li>Guaranteed college selection support</li>
+          </ul>
+          <div class="course-btn" onclick="showPage('register')">Enroll Now</div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-card-header" style="background:linear-gradient(135deg,#0f4c2a,#1a7a44)">
+          <span class="tag" style="background:#4ade80;color:#0f4c2a;">NEET UG</span>
+          <h3>Nurture Medical</h3>
+          <p>Class 10th to 11th Moving</p>
+        </div>
+        <div class="course-card-body">
+          <ul class="course-features">
+            <li>2-year NEET preparation program</li>
+            <li>NCERT line-by-line Biology</li>
+            <li>Chemistry + Physics for NEET</li>
+            <li>AIIMS / JIPMER special module</li>
+            <li>Lab practicals support</li>
+          </ul>
+          <div class="course-btn" style="background:#16a34a;" onclick="showPage('register')">Enroll Now</div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-card-header" style="background:linear-gradient(135deg,#0f4c2a,#1a7a44)">
+          <span class="tag" style="background:#4ade80;color:#0f4c2a;">NEET UG</span>
+          <h3>Enthusiast Medical</h3>
+          <p>Class 11th to 12th Moving</p>
+        </div>
+        <div class="course-card-body">
+          <ul class="course-features">
+            <li>1-year NEET focused program</li>
+            <li>3600+ MCQs practice bank</li>
+            <li>Weekly biology revision tests</li>
+            <li>NEET mock series included</li>
+            <li>Previous year paper analysis</li>
+          </ul>
+          <div class="course-btn" style="background:#16a34a;" onclick="showPage('register')">Enroll Now</div>
+        </div>
+      </div>
+      <div class="course-card">
+        <div class="course-card-header" style="background:linear-gradient(135deg,#4a0b6e,#8b1ab5)">
+          <span class="tag" style="background:#d8b4fe;color:#4a0b6e;">PRE-NURTURE</span>
+          <h3>Foundation (6–10)</h3>
+          <p>Class 6th to 10th Students</p>
+        </div>
+        <div class="course-card-body">
+          <ul class="course-features">
+            <li>NTSE, NSO, IMO preparation</li>
+            <li>Olympiad training included</li>
+            <li>Logical reasoning sessions</li>
+            <li>School board exam support</li>
+            <li>Concept building approach</li>
+          </ul>
+          <div class="course-btn" style="background:#7c3aed;" onclick="showPage('register')">Enroll Now</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FACULTY PAGE ====== -->
+<div id="faculty" class="page-content">
+  <div class="section-wrap">
+    <h2 class="section-title">Meet Our Expert Faculty</h2>
+    <div class="title-line"></div>
+    <p class="section-sub">Highly qualified educators with decades of teaching experience</p>
+    <div class="faculty-grid">
+      <div class="faculty-card">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#0b2d6e,#1a4ab5)">RK</div>
+        <h4>Dr. Rajesh Kumar</h4>
+        <span class="subject-badge">⚛️ Physics</span>
+        <div class="exp-badge">22 Years Experience</div>
+        <ul class="faculty-qual-list">
+          <li>Ph.D. Physics – IIT Delhi</li>
+          <li>M.Sc. Physics (Gold Medalist) – Rajasthan University</li>
+          <li>Trained 5000+ JEE selections</li>
+          <li>Author of 3 JEE Physics books</li>
+          <li>Former HOD, Physics – Allen Kota</li>
+        </ul>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#0f4c2a,#1a7a44)">SM</div>
+        <h4>Prof. Sunita Mehta</h4>
+        <span class="subject-badge" style="background:#f0fdf4;color:#16a34a;">🧪 Chemistry</span>
+        <div class="exp-badge" style="background:#0f4c2a;">18 Years Experience</div>
+        <ul class="faculty-qual-list">
+          <li>M.Sc. Chemistry – IIT Bombay</li>
+          <li>B.Ed. (Distinction) – MGSU Bikaner</li>
+          <li>Specialization: Organic Chemistry</li>
+          <li>800+ NEET/JEE toppers mentored</li>
+          <li>NEET Chemistry paper expert</li>
+        </ul>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#4a0b6e,#8b1ab5)">AS</div>
+        <h4>Mr. Arun Sharma</h4>
+        <span class="subject-badge" style="background:#faf5ff;color:#7c3aed;">📐 Mathematics</span>
+        <div class="exp-badge" style="background:#4a0b6e;">25 Years Experience</div>
+        <ul class="faculty-qual-list">
+          <li>M.Sc. Mathematics – Delhi University</li>
+          <li>B.Ed. – IGNOU (First Class)</li>
+          <li>JEE Advanced Math specialist</li>
+          <li>1200+ IIT selections personally</li>
+          <li>Bestselling JEE Maths book author</li>
+        </ul>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#7c2d12,#c2410c)">NP</div>
+        <h4>Dr. Neha Pandey</h4>
+        <span class="subject-badge" style="background:#fff7ed;color:#c2410c;">🧬 Biology</span>
+        <div class="exp-badge" style="background:#7c2d12;">15 Years Experience</div>
+        <ul class="faculty-qual-list">
+          <li>Ph.D. Zoology – BHU Varanasi</li>
+          <li>M.Sc. Biology – Rajasthan University</li>
+          <li>NEET Biology gold standard teacher</li>
+          <li>500+ AIIMS selections mentored</li>
+          <li>NCERT Expert & content creator</li>
+        </ul>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#0b2d6e,#1a4ab5)">VG</div>
+        <h4>Mr. Vivek Gupta</h4>
+        <span class="subject-badge">⚛️ Physics</span>
+        <div class="exp-badge">12 Years Experience</div>
+        <ul class="faculty-qual-list">
+          <li>M.Tech – NIT Jaipur (Electronics)</li>
+          <li>B.Tech – NIT Jaipur (Distinction)</li>
+          <li>Thermodynamics & Optics expert</li>
+          <li>Developed online test series</li>
+          <li>400+ JEE Advanced selections</li>
+        </ul>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#0f4c2a,#1a7a44)">KA</div>
+        <h4>Prof. Kavita Agarwal</h4>
+        <span class="subject-badge" style="background:#f0fdf4;color:#16a34a;">🧪 Chemistry</span>
+        <div class="exp-badge" style="background:#0f4c2a;">19 Years Experience</div>
+        <ul class="faculty-qual-list">
+          <li>M.Sc. Chemistry – IIT Roorkee</li>
+          <li>NET qualified – UGC 2005</li>
+          <li>Inorganic Chemistry specialist</li>
+          <li>Co-author: NEET Chemistry Guide</li>
+          <li>3000+ NEET selections in career</li>
+        </ul>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#4a0b6e,#8b1ab5)">DT</div>
+        <h4>Mr. Devendra Trivedi</h4>
+        <span class="subject-badge" style="background:#faf5ff;color:#7c3aed;">📐 Mathematics</span>
+        <div class="exp-badge" style="background:#4a0b6e;">16 Years Experience</div>
+        <ul class="faculty-qual-list">
+          <li>M.Sc. Mathematics – IIT Kanpur</li>
+          <li>Calculus & Algebra specialist</li>
+          <li>JEE Mains rank improvement expert</li>
+          <li>Designed Allen Online Test Series</li>
+          <li>650+ IIT selections in career</li>
+        </ul>
+      </div>
+      <div class="faculty-card">
+        <div class="faculty-avatar" style="background:linear-gradient(135deg,#7c2d12,#c2410c)">RS</div>
+        <h4>Dr. Ranjana Singh</h4>
+        <span class="subject-badge" style="background:#fff7ed;color:#c2410c;">🧬 Biology</span>
+        <div class="exp-badge" style="background:#7c2d12;">14 Years Experience</div>
+        <ul class="faculty-qual-list">
+          <li>Ph.D. Botany – Rajasthan University</li>
+          <li>M.Sc. Biology (Gold Medalist)</li>
+          <li>Plant Physiology specialist</li>
+          <li>400+ AIIMS & JIPMER selections</li>
+          <li>Biology crash course master</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== RESULTS PAGE ====== -->
+<div id="results" class="page-content">
+  <div class="section-wrap">
+    <h2 class="section-title">Hall of Fame – Our Toppers</h2>
+    <div class="title-line"></div>
+    <p class="section-sub">Celebrating the achievements of our brilliant students</p>
+    <div class="result-year-tab">
+      <button class="year-btn active">2024</button>
+      <button class="year-btn">2023</button>
+      <button class="year-btn">2022</button>
+      <button class="year-btn">2021</button>
+    </div>
+    <h3 style="font-size:20px;font-weight:900;color:var(--blue-deep);margin-bottom:20px;">🏆 JEE Advanced 2024 – Top Performers</h3>
+    <div class="topper-grid" style="margin-bottom:40px;">
+      <div class="topper-card">
+        <div class="topper-ribbon">AIR 1 🥇</div>
+        <div class="topper-header"><div class="topper-avatar">A</div><h4>Ankit Sharma</h4><span class="exam-tag">JEE Advanced 2024</span></div>
+        <div class="topper-body">
+          <div class="topper-stat"><span class="key">AIR Rank</span><span class="val gold">AIR – 1</span></div>
+          <div class="topper-stat"><span class="key">Score</span><span class="val">360 / 360</span></div>
+          <div class="topper-stat"><span class="key">College</span><span class="val">IIT Bombay</span></div>
+          <div class="topper-stat"><span class="key">Course</span><span class="val">CS Engineering</span></div>
+          <div class="topper-quote">"Allen ke faculty ne meri preparation ko ek naya level diya."</div>
+        </div>
+      </div>
+      <div class="topper-card">
+        <div class="topper-ribbon">AIR 3 🥉</div>
+        <div class="topper-header"><div class="topper-avatar">R</div><h4>Rahul Verma</h4><span class="exam-tag">JEE Advanced 2024</span></div>
+        <div class="topper-body">
+          <div class="topper-stat"><span class="key">AIR Rank</span><span class="val gold">AIR – 3</span></div>
+          <div class="topper-stat"><span class="key">Score</span><span class="val">348 / 360</span></div>
+          <div class="topper-stat"><span class="key">College</span><span class="val">IIT Delhi</span></div>
+          <div class="topper-stat"><span class="key">Course</span><span class="val">Electrical Engg.</span></div>
+          <div class="topper-quote">"Problem solving approach sikhna mera turning point tha."</div>
+        </div>
+      </div>
+      <div class="topper-card">
+        <div class="topper-ribbon">AIR 7</div>
+        <div class="topper-header"><div class="topper-avatar">M</div><h4>Mohit Agarwal</h4><span class="exam-tag">JEE Advanced 2024</span></div>
+        <div class="topper-body">
+          <div class="topper-stat"><span class="key">AIR Rank</span><span class="val gold">AIR – 7</span></div>
+          <div class="topper-stat"><span class="key">Score</span><span class="val">334 / 360</span></div>
+          <div class="topper-stat"><span class="key">College</span><span class="val">IIT Madras</span></div>
+          <div class="topper-stat"><span class="key">Course</span><span class="val">Aerospace Engg.</span></div>
+          <div class="topper-quote">"Daily test series ne exam mein time management sikhaya."</div>
+        </div>
+      </div>
+      <div class="topper-card">
+        <div class="topper-ribbon">AIR 12</div>
+        <div class="topper-header"><div class="topper-avatar">K</div><h4>Kavya Rathore</h4><span class="exam-tag">JEE Advanced 2024</span></div>
+        <div class="topper-body">
+          <div class="topper-stat"><span class="key">AIR Rank</span><span class="val gold">AIR – 12</span></div>
+          <div class="topper-stat"><span class="key">Score</span><span class="val">318 / 360</span></div>
+          <div class="topper-stat"><span class="key">College</span><span class="val">IIT Kharagpur</span></div>
+          <div class="topper-stat"><span class="key">Course</span><span class="val">Civil Engineering</span></div>
+          <div class="topper-quote">"Arun sir ke maths notes kisi gold se kam nahi the!"</div>
+        </div>
+      </div>
+    </div>
+    <h3 style="font-size:20px;font-weight:900;color:var(--blue-deep);margin-bottom:20px;">🏆 NEET UG 2024 – Top Performers</h3>
+    <div class="topper-grid">
+      <div class="topper-card">
+        <div class="topper-ribbon" style="background:#4ade80;color:#0f4c2a;">AIR 1 🥇</div>
+        <div class="topper-header" style="background:linear-gradient(135deg,#0f4c2a,#1a7a44)"><div class="topper-avatar" style="background:#4ade80;color:#0f4c2a;">P</div><h4>Priya Gupta</h4><span class="exam-tag">NEET UG 2024</span></div>
+        <div class="topper-body">
+          <div class="topper-stat"><span class="key">AIR Rank</span><span class="val gold">AIR – 1</span></div>
+          <div class="topper-stat"><span class="key">Score</span><span class="val">720 / 720</span></div>
+          <div class="topper-stat"><span class="key">College</span><span class="val">AIIMS Delhi</span></div>
+          <div class="topper-stat"><span class="key">Course</span><span class="val">MBBS</span></div>
+          <div class="topper-quote">"Perfect score milna ek sapna tha, Allen ne sach kar diya."</div>
+        </div>
+      </div>
+      <div class="topper-card">
+        <div class="topper-ribbon" style="background:#fbbf24;color:#0f4c2a;">AIR 5 ⭐</div>
+        <div class="topper-header" style="background:linear-gradient(135deg,#0f4c2a,#1a7a44)"><div class="topper-avatar" style="background:#fbbf24;color:#0f4c2a;">S</div><h4>Sneha Joshi</h4><span class="exam-tag">NEET UG 2024</span></div>
+        <div class="topper-body">
+          <div class="topper-stat"><span class="key">AIR Rank</span><span class="val gold">AIR – 5</span></div>
+          <div class="topper-stat"><span class="key">Score</span><span class="val">715 / 720</span></div>
+          <div class="topper-stat"><span class="key">College</span><span class="val">AIIMS Jodhpur</span></div>
+          <div class="topper-stat"><span class="key">Course</span><span class="val">MBBS</span></div>
+          <div class="topper-quote">"Biology tricks aur mnemonics ne revision bohot easy bana diya."</div>
+        </div>
+      </div>
+      <div class="topper-card">
+        <div class="topper-ribbon" style="background:#4ade80;color:#0f4c2a;">AIR 9</div>
+        <div class="topper-header" style="background:linear-gradient(135deg,#0f4c2a,#1a7a44)"><div class="topper-avatar" style="background:#86efac;color:#0f4c2a;">T</div><h4>Tanvi Saxena</h4><span class="exam-tag">NEET UG 2024</span></div>
+        <div class="topper-body">
+          <div class="topper-stat"><span class="key">AIR Rank</span><span class="val gold">AIR – 9</span></div>
+          <div class="topper-stat"><span class="key">Score</span><span class="val">710 / 720</span></div>
+          <div class="topper-stat"><span class="key">College</span><span class="val">AIIMS Bhopal</span></div>
+          <div class="topper-stat"><span class="key">Course</span><span class="val">MBBS</span></div>
+          <div class="topper-quote">"Dr. Neha ma'am ke notes aaj bhi meri study desk par hain!"</div>
+        </div>
+      </div>
+      <div class="topper-card">
+        <div class="topper-ribbon" style="background:#4ade80;color:#0f4c2a;">AIR 15</div>
+        <div class="topper-header" style="background:linear-gradient(135deg,#0f4c2a,#1a7a44)"><div class="topper-avatar" style="background:#bbf7d0;color:#0f4c2a;">V</div><h4>Varun Meena</h4><span class="exam-tag">NEET UG 2024</span></div>
+        <div class="topper-body">
+          <div class="topper-stat"><span class="key">AIR Rank</span><span class="val gold">AIR – 15</span></div>
+          <div class="topper-stat"><span class="key">Score</span><span class="val">706 / 720</span></div>
+          <div class="topper-stat"><span class="key">College</span><span class="val">JIPMER Puducherry</span></div>
+          <div class="topper-stat"><span class="key">Course</span><span class="val">MBBS</span></div>
+          <div class="topper-quote">"Chemistry ko samajhna bahut easy tha Kavita ma'am ke saath."</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== CENTERS PAGE ====== -->
+<div id="centers" class="page-content">
+  <div class="section-wrap">
+    <h2 class="section-title">Allen Centers in Jaipur</h2>
+    <div class="title-line"></div>
+    <p class="section-sub">12+ strategically located centers across Jaipur for your convenience</p>
+    <div class="centers-grid">
+      <div class="center-card"><h4>📍 JLN Marg (Main Campus)</h4><p>Sanghi Campus, JLN Marg, Near Jawahar Nagar, Jaipur – 302004</p><p class="phone">📞 0141-2700001</p></div>
+      <div class="center-card"><h4>📍 Vaishali Nagar</h4><p>Near Jharkhand Mahadev Temple, Vaishali Nagar, Jaipur – 302021</p><p class="phone">📞 0141-2700002</p></div>
+      <div class="center-card"><h4>📍 Gopalpura Bypass</h4><p>Near Gopalpura Bypass Road, Tonk Road, Jaipur – 302018</p><p class="phone">📞 0141-2700003</p></div>
+      <div class="center-card"><h4>📍 Malviya Nagar</h4><p>B-2, Malviya Industrial Area, Malviya Nagar, Jaipur – 302017</p><p class="phone">📞 0141-2700004</p></div>
+      <div class="center-card"><h4>📍 Mansarovar</h4><p>Sector 3, Mansarovar, Near Amrapali Circle, Jaipur – 302020</p><p class="phone">📞 0141-2700005</p></div>
+      <div class="center-card"><h4>📍 Pratap Nagar</h4><p>Pratap Nagar Extension, Near Sangariya Flyover, Jaipur – 302033</p><p class="phone">📞 0141-2700006</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== FAQ PAGE ====== -->
+<div id="faq" class="page-content">
+  <div class="section-wrap" style="max-width:760px;">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <div class="title-line"></div>
+    <p class="section-sub">Aapke sawalon ke jawab yahan hain</p>
+
+    <div id="faqList">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Allen Jaipur mein admission kab hota hai?</span><span class="faq-icon">▼</span></div>
+        <div class="faq-a">Admission zyaadatar March se July ke beech hota hai. ASAT Scholarship Test ke zariye bhi admission milta hai jo saal mein 3-4 baar conduct hota hai. Online registration 24/7 uplabdh hai.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>ASAT Scholarship Test mein kitni scholarship milti hai?</span><span class="faq-icon">▼</span></div>
+        <div class="faq-a">ASAT test mein performance ke aadhar par 10% se lekar 90% tak scholarship milti hai. Top rankers ko complete fee waiver bhi milta hai. Test online aur offline dono mode mein available hai.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Kya hostel facility available hai Jaipur mein?</span><span class="faq-icon">▼</span></div>
+        <div class="faq-a">Haan, Allen Jaipur ke paas approved boys aur girls hostels ki list hai. Allen study atmosphere ke saath comfortable accommodation ensure karta hai. Admission ke baad hostel list provide ki jati hai.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Online test series kaise access karein?</span><span class="faq-icon">▼</span></div>
+        <div class="faq-a">Student Login portal par register karke Allen's online test series access ki ja sakti hai. Registered students ko auto access milta hai. Allen app ya website browser dono par available hai.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>IIT-JEE aur NEET ki fees kya hai?</span><span class="faq-icon">▼</span></div>
+        <div class="faq-a">Fees course aur duration ke hisaab se alag hoti hai. Ek saal ke JEE/NEET programs ki fees approx. ₹1.2L – ₹1.8L hoti hai. ASAT scholarship se significant discount milta hai. Exact fees ke liye contact us ya center visit karein.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)"><span>Kya distance learning option bhi hai?</span><span class="faq-icon">▼</span></div>
+        <div class="faq-a">Haan! Allen ka DLPD (Distance Learning Program Division) hai jisme recorded lectures, study material, aur test series online milti hai. Ye un students ke liye ideal hai jo Jaipur shift nahi kar sakte.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== CONTACT PAGE ====== -->
+<div id="contact" class="page-content">
+  <div class="section-wrap">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="title-line"></div>
+    <p class="section-sub">Koi bhi sawaal ho – hum help karne ke liye taiyaar hain</p>
+    <div class="contact-grid">
+      <div class="contact-info-card">
+        <h3>Get in Touch</h3>
+        <div class="contact-row"><span class="ci">📞</span><div><strong>Admission Helpline</strong><span>0141-2700000<br>+91 98290 00000</span></div></div>
+        <div class="contact-row"><span class="ci">✉️</span><div><strong>Email</strong><span>jaipur@allen.ac.in<br>admissions.jpr@allen.ac.in</span></div></div>
+        <div class="contact-row"><span class="ci">📍</span><div><strong>Main Campus</strong><span>Sanghi Campus, JLN Marg,<br>Jawahar Nagar, Jaipur – 302004</span></div></div>
+        <div class="contact-row"><span class="ci">🕐</span><div><strong>Office Hours</strong><span>Monday – Saturday<br>9:00 AM to 6:00 PM</span></div></div>
+      </div>
+      <div class="simple-form">
+        <h3>Send a Message</h3>
+        <p class="sub">Hum 24 ghante ke andar reply karenge</p>
+        <div class="form-group">
+          <label>Your Name <span class="req">*</span></label>
+          <input type="text" class="form-input" placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label>Mobile Number <span class="req">*</span></label>
+          <input type="tel" class="form-input" placeholder="Enter 10-digit mobile number" />
+        </div>
+        <div class="form-group">
+          <label>Message <span class="req">*</span></label>
+          <textarea class="form-textarea" rows="4" placeholder="Type your query here..."></textarea>
+        </div>
+        <button class="form-submit" onclick="showModal('contact')">Send Message 📨</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== REGISTRATION FORM ====== -->
+<div id="register" class="page-content">
+  <div class="reg-section">
+    <div class="reg-wrap">
+      <div class="reg-left">
+        <h2>Start Your<br/><span>Success Journey</span><br/>With Allen!</h2>
+        <p>India ke #1 coaching institute mein apni seat secure karein. Limited seats available hai – abhi register karein aur ASAT scholarship ke liye qualify karein.</p>
+        <div class="reg-feature">
+          <div class="icon">🏆</div>
+          <div class="text"><strong>ASAT Scholarship upto 90%</strong><span>Exam dein, fees bachayein</span></div>
+        </div>
+        <div class="reg-feature">
+          <div class="icon">👨‍🏫</div>
+          <div class="text"><strong>IIT/AIIMS Qualified Faculty</strong><span>150+ expert teachers</span></div>
+        </div>
+        <div class="reg-feature">
+          <div class="icon">📊</div>
+          <div class="text"><strong>AI-powered Test Analysis</strong><span>Performance tracking system</span></div>
+        </div>
+        <div class="reg-feature">
+          <div class="icon">📱</div>
+          <div class="text"><strong>Online + Offline Hybrid</strong><span>Learn from anywhere</span></div>
+        </div>
+        <div style="margin-top:30px;padding:20px;background:rgba(255,255,255,0.08);border-radius:14px;border:1px solid rgba(255,255,255,0.15);">
+          <div style="color:#a0c4ff;font-size:12px;margin-bottom:6px;font-weight:600;">REGISTRATIONS CLOSING SOON</div>
+          <div style="color:white;font-size:22px;font-weight:900;">Session 2025–26 <span style="color:var(--gold)">Open Now!</span></div>
+          <div style="color:#a0c4ff;font-size:12px;margin-top:4px;">Hurry up – seats are filling fast!</div>
+        </div>
+      </div>
+
+      <div class="reg-form-card">
+        <h3>📋 Student Registration</h3>
+        <p class="sub">Sabhi fields fill karein – 2 minute mein complete!</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name <span class="req">*</span></label>
+            <input type="text" class="form-input" id="reg_fname" placeholder="Pehla naam" />
+          </div>
+          <div class="form-group">
+            <label>Last Name <span class="req">*</span></label>
+            <input type="text" class="form-input" id="reg_lname" placeholder="Surname" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number <span class="req">*</span></label>
+          <input type="tel" class="form-input" id="reg_mobile" placeholder="10-digit mobile number" maxlength="10" />
+        </div>
+        <div class="form-group">
+          <label>Email Address <span class="req">*</span></label>
+          <input type="email" class="form-input" id="reg_email" placeholder="student@email.com" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Current Class <span class="req">*</span></label>
+            <select class="form-select" id="reg_class">
+              <option value="">Select Class</option>
+              <option>Class 6th</option>
+              <option>Class 7th</option>
+              <option>Class 8th</option>
+              <option>Class 9th</option>
+              <option>Class 10th</option>
+              <option>Class 11th</option>
+              <option>Class 12th</option>
+              <option>12th Passed (Dropper)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Target Exam <span class="req">*</span></label>
+            <select class="form-select" id="reg_exam">
+              <option value="">Select Exam</option>
+              <option>IIT-JEE (Main & Advanced)</option>
+              <option>NEET UG</option>
+              <option>Foundation (Olympiad/NTSE)</option>
+              <option>Both JEE & NEET</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Preferred Center <span class="req">*</span></label>
+          <select class="form-select" id="reg_center">
+            <option value="">Select Jaipur Center</option>
+            <option>JLN Marg (Main Campus)</option>
+            <option>Vaishali Nagar</option>
+            <option>Gopalpura Bypass</option>
+            <option>Malviya Nagar</option>
+            <option>Mansarovar</option>
+            <option>Pratap Nagar</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Parent's Mobile <span class="req">*</span></label>
+          <input type="tel" class="form-input" id="reg_parent" placeholder="Parent/Guardian mobile number" maxlength="10" />
+        </div>
+        <div class="form-group">
+          <label>City / Town</label>
+          <input type="text" class="form-input" id="reg_city" placeholder="Aapka sheher" />
+        </div>
+        <button class="form-submit" onclick="submitRegistration()">🎓 Submit Registration</button>
+        <p style="font-size:11px;color:#9ca3af;text-align:center;margin-top:12px;">Registration submit karte hi Allen counselor 24hr mein call karenge.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h5>ALLEN Career Institute – Jaipur</h5>
+      <p style="line-height:1.8;">India's premier coaching institute for IIT-JEE, NEET, and Foundation courses. 35+ years of shaping toppers.</p>
+      <p style="margin-top:12px;font-size:12px;">📞 0141-2700000 | ✉ jaipur@allen.ac.in</p>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <ul style="list-style:none;">
+        <li onclick="showPage('home')">Home</li>
+        <li onclick="showPage('about')">About Us</li>
+        <li onclick="showPage('courses')">Courses</li>
+        <li onclick="showPage('results')">Results</li>
+        <li onclick="showPage('faculty')">Faculty</li>
+      </ul>
+    </div>
+    <div>
+      <h5>Programs</h5>
+      <ul style="list-style:none;">
+        <li>IIT-JEE (Main & Adv.)</li>
+        <li>NEET UG</li>
+        <li>Foundation 6–10</li>
+        <li>Distance Learning</li>
+        <li>Online Test Series</li>
+      </ul>
+    </div>
+    <div>
+      <h5>Jaipur Centers</h5>
+      <ul style="list-style:none;">
+        <li onclick="showPage('centers')">JLN Marg Campus</li>
+        <li onclick="showPage('centers')">Vaishali Nagar</li>
+        <li onclick="showPage('centers')">Gopalpura</li>
+        <li onclick="showPage('centers')">Malviya Nagar</li>
+        <li onclick="showPage('centers')">Mansarovar</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Allen Career Institute, Jaipur. All Rights Reserved. | Privacy Policy | Terms & Conditions
+  </div>
+</footer>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">🎉</div>
+    <h3 id="modalTitle">Registration Successful!</h3>
+    <p id="modalMsg">Congratulations! Aapki registration successfully submit ho gayi hai. Allen ka counselor 24 ghante ke andar aapke mobile par call karega. All the best for your preparation!</p>
+    <button class="modal-close" onclick="closeModal()">Done, Thank You! ✓</button>
+  </div>
+</div>
+
+<script>
+  // ---- PAGE NAVIGATION ----
+  function showPage(pageId) {
+    document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+    const target = document.getElementById(pageId);
+    if (target) { target.classList.add('active'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    // update nav
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + pageId);
+    if (navEl) navEl.classList.add('active');
+  }
+
+  // ---- MOBILE MENU ----
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // ---- SLIDER ----
+  let currentSlide = 0;
+  const totalSlides = 3;
+  let autoSlide = setInterval(() => changeSlide(1), 4500);
+
+  function goToSlide(n) {
+    document.getElementById('slide' + currentSlide).classList.remove('active');
+    document.querySelectorAll('.dot')[currentSlide].classList.remove('active');
+    currentSlide = n;
+    document.getElementById('slide' + currentSlide).classList.add('active');
+    document.querySelectorAll('.dot')[currentSlide].classList.add('active');
+    resetAuto();
+  }
+
+  function changeSlide(dir) {
+    goToSlide((currentSlide + dir + totalSlides) % totalSlides);
+  }
+
+  function resetAuto() {
+    clearInterval(autoSlide);
+    autoSlide = setInterval(() => changeSlide(1), 4500);
+  }
+
+  // ---- YEAR TAB ----
+  document.querySelectorAll('.year-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.year-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+
+  // ---- FAQ ----
+  function toggleFaq(el) {
+    const ans = el.nextElementSibling;
+    const icon = el.querySelector('.faq-icon');
+    const isOpen = ans.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-icon').forEach(i => i.classList.remove('rotated'));
+    if (!isOpen) { ans.classList.add('open'); icon.classList.add('rotated'); }
+  }
+
+  // ---- REGISTRATION FORM ----
+  function submitRegistration() {
+    const fname = document.getElementById('reg_fname').value.trim();
+    const lname = document.getElementById('reg_lname').value.trim();
+    const mobile = document.getElementById('reg_mobile').value.trim();
+    const email = document.getElementById('reg_email').value.trim();
+    const cls = document.getElementById('reg_class').value;
+    const exam = document.getElementById('reg_exam').value;
+    const center = document.getElementById('reg_center').value;
+    const parent = document.getElementById('reg_parent').value.trim();
+
+    if (!fname || !lname || !mobile || !email || !cls || !exam || !center || !parent) {
+      showModal('error'); return;
+    }
+    if (mobile.length !== 10 || !/^\d+$/.test(mobile)) {
+      showModal('mobile'); return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showModal('email'); return;
+    }
+
+    document.getElementById('modalTitle').textContent = '🎉 Registration Successful!';
+    document.getElementById('modalMsg').innerHTML = `
+      <strong>${fname} ${lname}</strong> ki registration confirm ho gayi!<br/><br/>
+      📞 <strong>${mobile}</strong> par Allen ka counselor 24 ghante mein call karega.<br/>
+      🎯 Target: <strong>${exam}</strong><br/>
+      📍 Center: <strong>${center}</strong><br/><br/>
+      ASAT Scholarship test ke baare mein bhi poori jaankari di jayegi. <b>All the best!</b> 🌟
+    `;
+    document.getElementById('successModal').classList.add('show');
+    // clear form
+    ['reg_fname','reg_lname','reg_mobile','reg_email','reg_city','reg_parent'].forEach(id => document.getElementById(id).value = '');
+    ['reg_class','reg_exam','reg_center'].forEach(id => document.getElementById(id).selectedIndex = 0);
+  }
+
+  function showModal(type) {
+    if (type === 'error') {
+      document.getElementById('modalTitle').textContent = '⚠️ Incomplete Form';
+      document.getElementById('modalMsg').textContent = 'Please fill all required fields (*) before submitting the registration form.';
+    } else if (type === 'mobile') {
+      document.getElementById('modalTitle').textContent = '📱 Invalid Mobile';
+      document.getElementById('modalMsg').textContent = 'Kripya sahi 10-digit mobile number enter karein.';
+    } else if (type === 'email') {
+      document.getElementById('modalTitle').textContent = '✉️ Invalid Email';
+      document.getElementById('modalMsg').textContent = 'Kripya valid email address enter karein (e.g. name@email.com).';
+    } else if (type === 'contact') {
+      document.getElementById('modalTitle').textContent = '📨 Message Sent!';
+      document.getElementById('modalMsg').textContent = 'Aapka message successfully bhej diya gaya hai. Allen ka team jald hi aapse contact karega. Dhanyavaad!';
+    }
+    document.getElementById('successModal').classList.add('show');
+  }
+
+  function closeModal() {
+    document.getElementById('successModal').classList.remove('show');
+  }
+
+  // close modal on overlay click
+  document.getElementById('successModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>
